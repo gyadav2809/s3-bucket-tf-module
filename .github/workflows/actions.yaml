@@ -3,7 +3,7 @@ name: Terraform
 on:
   push:
     branches: [main]
-    paths: ["infra/**"]
+
   workflow_dispatch:          # lets me run it manually from the Actions tab
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: infra/environments/dev
+        working-directory: s3-bucket-tf-module/environment/dev
 
     steps:
       - name: Checkout code
