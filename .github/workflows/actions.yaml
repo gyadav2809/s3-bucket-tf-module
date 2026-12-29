@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: s3-bucket-tf-module/environment/dev
+        working-directory: environment/dev
 
     steps:
       - name: Checkout code
