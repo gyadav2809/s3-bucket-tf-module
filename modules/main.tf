@@ -1,11 +1,11 @@
 resource "aws_s3_bucket" "storage_bucket" {
-  bucket = var.bucket_name
+  bucket        = var.bucket_name
   force_destroy = var.force_destroy
   tags = {
     Environment = var.environment
-    ManagedBy  = "Terraform"
+    ManagedBy   = "Terraform"
   }
-  
+
 }
 
 
@@ -17,10 +17,10 @@ resource "aws_s3_bucket_versioning" "storage_bucket_versioning" {
 }
 
 resource "aws_s3_bucket_public_access_block" "storage_bucket_public_access_block" {
-  bucket = aws_s3_bucket.storage_bucket.id
+  bucket                  = aws_s3_bucket.storage_bucket.id
   block_public_acls       = true
-  block_public_policy     = true  
-  ignore_public_acls     = true
+  block_public_policy     = true
+  ignore_public_acls      = true
   restrict_public_buckets = true
 }
 
