@@ -15,21 +15,13 @@ provider "aws" {
 
 module "local_module" {
   source                             = "../../modules"
-  bucket_name                        = "may-may-secondcuak768239"
+  bucket_name                        = "dev-payment-bucket-gaurav"
   force_destroy                      = true
   environment                        = "dev"
   noncurrent_version_expiration_days = 45
 
 }
 
-module "local_2_module" {
-  source                             = "../../modules"
-  bucket_name                        = "may-may-third-new768239"
-  force_destroy                      = true
-  environment                        = "dev"
-  noncurrent_version_expiration_days = 45
-
-}
 
 output "app_bucket_arn" {
   value = module.local_module.bucket_arn
