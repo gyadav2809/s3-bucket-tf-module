@@ -15,7 +15,7 @@ provider "aws" {
 
 module "local_module" {
   source                             = "../../modules"
-  bucket_name                        = "may-may-cuak8239"
+  bucket_name                        = "may-may-cuak768239"
   force_destroy                      = true
   environment                        = "dev"
   noncurrent_version_expiration_days = 45
