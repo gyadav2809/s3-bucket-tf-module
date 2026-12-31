@@ -92,5 +92,5 @@ jobs:
             name: tfplan
             path: ${{ env.WORKDIR }}
 
-        - run: terraform init -input=false
+
         - run: terraform apply -input=false tfplan
