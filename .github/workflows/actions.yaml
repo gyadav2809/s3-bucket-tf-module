@@ -60,3 +60,7 @@ jobs:
       - name: Terraform apply
         if: github.ref == 'refs/heads/main'
         run: terraform apply -input=false tfplan
+
+      - name: Terraform destroy
+        if: github.ref == 'refs/heads/main'
+        run: terraform destroy -auto-approve
