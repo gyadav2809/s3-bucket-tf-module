@@ -1,5 +1,5 @@
 terraform {
-  required_version = "1.17.3"
+  required_version = ">= 1.0.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -9,7 +9,7 @@ terraform {
 }
 
 provider "aws" {
-  region = us-east-1
+  region = "us-east-1"
 }
 
 module "uat-s2-bucket" {
