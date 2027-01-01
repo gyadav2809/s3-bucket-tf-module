@@ -22,3 +22,7 @@ output "bucket_lifecycle_rule_id" {
 output "bucket_lifecycle_rule_status" {
   value = aws_s3_bucket_lifecycle_configuration.storage_bucket_lifecycle.rule[0].status
 }
+
+output "backend_bucket_name" {
+  value = aws_s3_bucket.storage_bucket.bucket
+}

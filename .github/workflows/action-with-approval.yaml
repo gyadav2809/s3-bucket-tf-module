@@ -16,14 +16,14 @@ concurrency:
 env:
   TF_VERSION: "1.17.3"
   AWS_REGION: us-east-1
-  WORKDIR: environment/dev
+  WORKDIR: environment/uat
 
 jobs:
   terraform-plan:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: environment/dev
+        working-directory: environment/uat
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -75,9 +75,9 @@ jobs:
     needs: terraform-plan
     defaults:
       run:
-        working-directory: environment/dev
+        working-directory: environment/uat
     environment:
-      name: dev
+      name: uat
     steps:
         - name: Checkout code
           uses: actions/checkout@v4
