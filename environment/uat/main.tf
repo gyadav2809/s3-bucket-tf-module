@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.5.0"
+  required_version = "1.17.3"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -39,5 +39,5 @@ output "app_bucket_public_access_block_status" {
   value = module.uat-s2-bucket.public_access_block_status
 }
 output "s3_backend_bucket_name" {
-  value = module.uat-s2-bucket.bucket_name
+  value = module.uat-s2-bucket.backend_bucket_name
 }
