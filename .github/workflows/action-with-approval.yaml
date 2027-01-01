@@ -56,6 +56,12 @@ jobs:
 
       - name: Terraform plan
         run: terraform plan -input=false -out=tfplan
+
+      - name: Show plan in the run summary
+        run: |
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          terraform show -no-color tfplan >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
       
       - name: Save plan file
         uses: actions/upload-artifact@v4
@@ -92,5 +98,6 @@ jobs:
             name: tfplan
             path: ${{ env.WORKDIR }}
 
+        - run: terraform init -input=false
 
         - run: terraform apply -input=false tfplan
